@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="ملف شخصي للطبيب - طبيبي">
+  <title>الملف الشخصي - طبيبي</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="cover-photo"></div>
+    <div class="header-content">
+      <div class="profile-pic-container">
+        <img id="profile-pic" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&fit=crop&w=150&h=150&q=80" alt="صورة الطبيب" class="profile-pic">
+        <input type="file" accept="image/*" id="profile-pic-input" class="image-input">
+        <button class="edit-profile-pic-btn" id="edit-profile-pic-btn" title="تعديل الصورة الشخصية">
+          <i class="fas fa-camera"></i>
+        </button>
+      </div>
+      <h1>
+        <i class="fas fa-user-md" style="font-size: 1.5rem;"></i>
+        <span class="name-wrapper">
+          <div class="verified-badge">✓</div>
+          <span class="name-text" id="doctor-name-display">د. الطبيب</span>
+        </span>
+      </h1>
+      <p id="doctor-description">أضف وصفك المهني هنا (مثل: طبيب أمراض داخلية وأمراض القلب)</p>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <!-- زر حفظ كافة المعلومات -->
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <button id="save-all-btn" class="action-btn" style="background: linear-gradient(135deg, #4caf50, #66bb6a); width: auto; padding: 0.8rem 2rem;">
+        <i class="fas fa-save"></i> حفظ كافة المعلومات
+      </button>
+      <div id="save-all-loading" style="display: none; margin-top: 0.5rem; color: #4caf50;">
+        <i class="fas fa-spinner fa-spin"></i> جاري ضغط ورفع الصور وحفظ البيانات...
+      </div>
+    </div>
+
+    <!-- قسم معلومات الأساسيات (جديد - editable) -->
+    <div class="basic-info-section" data-section="basic-info">
+      <div class="profile-header">
+        <h2><i class="fas fa-info-circle"></i> معلوماتي الأساسية</h2>
+        <button class="edit-btn" id="edit-basic-btn"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="basic-info-body">
+        <input type="text" id="doctor-name-input" placeholder="اسم الطبيب (مثل: محمد أحمد)" style="display: none;">
+        <select id="specialty-input" style="display: none;">
+          <option value="">اختر التخصص</option>
+          <option value="طبيب أمراض داخلية">طبيب أمراض داخلية</option>
+          <option value="جراح">جراح</option>
+          <!-- أضف المزيد حسب الحاجة -->
+        </select>
+        <select id="governorate-input" style="display: none;">
+          <option value="">اختر المحافظة</option>
+          <option value="القاهرة">القاهرة</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+          <!-- أضف المزيد -->
+        </select>
+        <div id="basic-info-display" contenteditable="false">اضغط على تحرير لإدخال الاسم، التخصص، والمحافظة.</div>
+        <div class="edit-controls" id="basic-controls">
+          <button class="save-btn" id="save-basic-btn">حفظ محلي</button>
+          <button class="cancel-btn" id="cancel-basic-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card" data-section="profile">
+      <div class="profile-header">
+        <h2><i class="fas fa-user-circle"></i> نبذة عن الطبيب</h2>
+        <button class="edit-btn" id="edit-profile-btn"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="profile-body">
+        <p class="profile-summary" id="profile-summary" contenteditable="false">
+          <span id="profile-placeholder">أضف نبذتك المهنية هنا... (مثل تعليمك، خبرتك، وكيفية مساعدة المرضى)</span>
+        </p>
+        <div class="profile-actions" id="profile-actions">
+          لا توجد روابط تواصل بعد. أضفها من نموذج الإدارة أدناه.
+        </div>
+        <div id="clinic-address-placeholder" style="display: none;"></div>
+        <div class="link-manager" id="link-manager">
+          <h4 style="margin-bottom: 0.5rem;">إدارة الروابط والعناوين</h4>
+          <div class="add-link-form">
+            <select id="link-type">
+              <option value="whatsapp">واتساب (رقم هاتف)</option>
+              <option value="maps">خريطة Google (إحداثيات أو عنوان)</option>
+              <option value="clinic-address">عنوان العيادة (نص فقط)</option>
+              <option value="facebook">فيسبوك</option>
+              <option value="telegram">تيليجرام</option>
+              <option value="custom">رابط مخصص</option>
+            </select>
+            <input type="text" id="link-text" placeholder="نص الزر أو العنوان (مثل: التواصل عبر الواتساب)">
+            <input type="url" id="link-url" placeholder="الرابط أو الرقم/الإحداثيات (للنص فقط، اتركه فارغًا)">
+            <button type="button" class="manage-btn" id="add-link-btn">إضافة رابط أو عنوان</button>
+          </div>
+          <div id="dynamic-links">
+            لا توجد روابط مضافة بعد. ابدأ بإضافة واحدة!
+          </div>
+        </div>
+        <div class="edit-controls" id="profile-controls">
+          <button class="save-btn" id="save-profile-btn">حفظ محلي</button>
+          <button class="cancel-btn" id="cancel-profile-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="experience-section" data-section="experience">
+      <div class="experience-header">
+        <h2><i class="fas fa-briefcase"></i> الخبرة المهنية</h2>
+        <button class="edit-btn" id="edit-experience-btn"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="experience-body">
+        <div class="timeline" id="experience-timeline">
+          <div class="empty-section">
+            <i class="fas fa-briefcase"></i>
+            <p>لا توجد خبرات مهنية مضافة بعد. اضغط على زر التحرير وأضف واحدة!</p>
+          </div>
+        </div>
+        <div class="add-experience-form" id="add-experience-form">
+          <input type="text" id="exp-title" placeholder="عنوان الخبرة (مثل: استشاري أمراض قلب)">
+          <input type="text" id="exp-meta" placeholder="التاريخ والمكان (مثل: 2015 - الحاضر · القاهرة، مصر)">
+          <textarea id="exp-desc" placeholder="وصف الخبرة" rows="3"></textarea>
+          <button type="button" class="manage-btn" id="add-experience-btn">إضافة خبرة</button>
+        </div>
+        <div class="edit-controls" id="experience-controls">
+          <button class="save-btn" id="save-experience-btn">حفظ محلي</button>
+          <button class="cancel-btn" id="cancel-experience-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="gallery-section" data-section="gallery">
+      <div class="gallery-header">
+        <h2><i class="fas fa-images"></i> معرض الأعمال والإنجازات الطبية</h2>
+        <button class="edit-btn" id="edit-gallery-btn"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="gallery-body">
+        <h3 class="gallery-title"><i class="fas fa-award"></i> شهادات وإنجازات</h3>
+        <div class="gallery" id="gallery-grid">
+          <div class="empty-section">
+            <i class="fas fa-images"></i>
+            <p>لا توجد صور أو شهادات مضافة بعد. اضغط على زر التحرير وأضف واحدة!</p>
+          </div>
+        </div>
+        <div class="add-gallery-form" id="add-gallery-form">
+          <input type="file" accept="image/*" id="new-gallery-image">
+          <label for="new-gallery-image" class="manage-btn">اختر صورة جديدة</label>
+          <textarea id="new-gallery-caption" placeholder="وصف الصورة (caption)" rows="2"></textarea>
+          <button type="button" class="manage-btn" id="add-gallery-btn">إضافة صورة</button>
+        </div>
+        <div class="edit-controls" id="gallery-controls">
+          <button class="save-btn" id="save-gallery-btn">حفظ محلي</button>
+          <button class="cancel-btn" id="cancel-gallery-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="notes-section" data-section="notes">
+      <div class="notes-header">
+        <h2><i class="fas fa-quote-left"></i> نبذة إضافية</h2>
+        <button class="edit-btn" id="edit-notes-btn"><i class="fas fa-edit"></i></button>
+      </div>
+      <div class="notes-body">
+        <h3><i class="fas fa-heart"></i> رسالتي للمرضى</h3>
+        <p class="notes-text" id="notes-text" contenteditable="false">
+          أضف رسالتك للمرضى هنا... (مثل: كيف ترى الرعاية الطبية وكيف تساعد المرضى)
+        </p>
+        <div class="edit-controls" id="notes-controls">
+          <button class="save-btn" id="save-notes-btn">حفظ محلي</button>
+          <button class="cancel-btn" id="cancel-notes-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox-overlay">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="close-lightbox-btn">&times;</button>
+      <img id="lightbox-img" src="" alt="صورة مكبرة">
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
